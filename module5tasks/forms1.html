@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+</head>
+<style>
+    .main-container
+    {
+        padding:20px;
+    }
+    .form-heading {
+        font-family: "Roboto";
+        font-size: 36px;
+        padding-top: 40px;
+        padding-bottom: 20px;
+    }
+
+    .error-message {
+        color: #dc3545;
+        font-family: "Roboto";
+        font-size: 14px;
+    }
+</style>
+<body>
+    <div class="main-container">
+       <h1 class="form-heading">Add User</h1>
+       <form id="myForm">
+          <label for="name">Name</label><br>
+          <input class="form-control" id="name" placeholder="Enter name">
+          <p id="errMsgName" class="error-message"></p>
+          <label for="email">Email</label><br>
+          <input class="form-control" id="email" placeholder="Enter email">
+          <p id="errMsgMail" class="error-message"></p>
+          <button type="submit" class="btn btn-primary">Submit</button>
+       </form>
+    </div>
+</body>
+</html>
+<script>
+    let myFormEl = document.getElementById("myForm");
+    let nameEle=document.getElementById("name");
+    let emailEle=document.getElementById("email");
+    let nameErrEle=document.getElementById("errMsgName");
+    let emailErrEle=document.getElementById("errMsgMail");
+    nameEle.addEventListener("blur",function(event)
+    {
+        if(event.target.value==="")
+        {
+            nameErrEle.textContent="required";
+        }
+        else{
+            nameErrEle.textContent="";
+        }
+    });
+    emailEle.addEventListener("blur",function(event)
+    {
+        if(event.target.value==="")
+        {
+            emailErrEle.textContent="required";
+        }
+        else{
+            emailErrEle.textContent="";
+        }
+    });
+    myFormEl.addEventListener("submit", function(event) {
+     event.preventDefault();
+    });
+</script>
